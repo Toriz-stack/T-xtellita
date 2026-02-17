@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Versos Perdidos en Tu Mirada”</title>
+
+  <!-- Fuente Playwrite NZ Basic -->
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+NZ+Basic&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Playwrite NZ Basic', sans-serif;
+      background: url("luna.jpg") no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+     position: fixed;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     font-size: 3.5em;
+     color: #ffffff;
+     text-shadow: 0 0 15px rgba(255,255,255,0.9),
+               0 0 30px rgba(255,255,255,0.6);
+     z-index: 10;
+     margin: 0;
+     animation: heartbeat 2s infinite; /* NUEVO: latido suave */
+    }
+
+    button {
+      position: fixed;
+      top: 62%; /* Ajusta para que quede debajo del texto */
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 20px;
+      font-size: 1.2em;
+      background-color: #d6336c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      z-index: 10;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff4d88;
+      box-shadow: 0 0 15px rgba(255, 77, 136, 0.7);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes floatDown {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .elemento {
+      position: fixed;
+      font-size: 2em;
+      z-index: 5;
+    }
+  
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      25% {
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+      75% {
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      25% {
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+      75% {
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- Fondo Luna -->
+<div class="moon-background">
+  <div class="stars"></div>
+  <div class="moon"></div>
+</div>
+
+  <h1>🌸 TE QUEIRO 💖</h1>
+
+<audio id="musica" src="Zoe voz.mp3" preload="auto" loop></audio>
+
+<button onclick="document.getElementById('musica').play()">🎵 Reproducir Música</button>
+
+  <script>
+function crearElemento() {
+    const elemento = document.createElement("div");
+    elemento.classList.add("elemento");
+
+    const simbolos = ["🌸","🌺","💖","💗","💘"];
+    elemento.innerHTML = simbolos[Math.floor(Math.random() * simbolos.length)];
+
+    elemento.style.left = Math.random() * 100 + "vw";
+    elemento.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+    document.body.appendChild(elemento);
+
+    setTimeout(() => {
+        elemento.remove();
+    }, 10000);
+}
+
+setInterval(crearElemento, 400);
+</script>
+
